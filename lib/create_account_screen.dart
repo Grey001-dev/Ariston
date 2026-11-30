@@ -1,3 +1,4 @@
+import 'package:ariston/home_page.dart';
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import 'sign_in_screen.dart';
@@ -35,6 +36,13 @@ class CreateAccountScreenState extends State<CreateAccountScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
   }
 
+  void goHome() {
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (context) => const HomeScreen()),
+      (route) => false,
+    );
+  }
+
 
   Future<void> handleGetStarted() async {
     final name = usernameController.text.trim();
@@ -63,7 +71,7 @@ class CreateAccountScreenState extends State<CreateAccountScreen> {
     setState(() => isLoading = false);
 
     if (result['success'] == true) {
-      // To be implemented
+      goHome();
     } else {
       showMessage(result['message'] ?? 'Could not create account');
     }
@@ -76,7 +84,7 @@ class CreateAccountScreenState extends State<CreateAccountScreen> {
     setState(() => isGoogleLoading = false);
 
     if (result['success'] == true) {
-      // To be implemented.
+      goHome();
     } else {
       showMessage(result['message'] ?? 'Google sign in failed');
     }
