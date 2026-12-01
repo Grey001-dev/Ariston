@@ -1,4 +1,5 @@
-import 'package:ariston/sign_in_screen.dart';
+import 'package:ariston/home_page.dart';
+// import 'package:ariston/sign_in_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -26,7 +27,7 @@ class AristonApp extends StatelessWidget {
           contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         ),
       ),
-      home: const SignInScreen(),
+      home: const HomeScreen(),
     );
   }
 }

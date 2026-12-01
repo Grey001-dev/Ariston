@@ -1,4 +1,5 @@
 import 'package:ariston/bottom_nav_bar.dart';
+import 'package:ariston/practice_page.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -266,6 +267,7 @@ class HomeScreenState extends State<HomeScreen> {
       body: SafeArea(
         child: Column(
           children: [
+            if (currentIndex != 1)
             Container(
               padding: EdgeInsets.symmetric(horizontal: padding, vertical: 12),
               decoration: const BoxDecoration(
@@ -308,7 +310,7 @@ class HomeScreenState extends State<HomeScreen> {
             Expanded(
               child: currentIndex == 0
                   ? homeTab()
-                  : const Center(child: Text('Coming soon')),
+                  : currentIndex == 1 ? const PracticePage() : const Center(child: Text('Coming soon')),
             ),
           ],
         ),
