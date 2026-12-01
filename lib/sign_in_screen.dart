@@ -71,19 +71,25 @@ class SignInScreenState extends State<SignInScreen> {
     }
   }
 
-  InputDecoration inputStyle(String hint, {Widget? suffix}) {
+  InputDecoration inputStyle(String label, {Widget? suffix}) {
     return InputDecoration(
-      hintText: hint,
+      labelText: label,
+      floatingLabelBehavior: FloatingLabelBehavior.always,
+      labelStyle: const TextStyle(color: Colors.black, fontWeight: FontWeight.w700, fontSize: 14),
+      floatingLabelStyle: const TextStyle(color: Colors.black, fontWeight: FontWeight.w700, fontSize: 14),
       suffixIcon: suffix,
-      filled: true,
-      fillColor: const Color(0xFFF4F6FB),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      filled: false,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide.none,
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: Color(0xFFC4C8D4)),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: Color(0xFFC4C8D4)),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: Color(0xFF003FB1), width: 1.5),
       ),
     );
@@ -94,53 +100,76 @@ class SignInScreenState extends State<SignInScreen> {
     final size = MediaQuery.of(context).size;
     final small = size.width < 360;
     final horizontal = (size.width * 0.07).clamp(20.0, 40.0);
-    final gap = size.height < 650 ? 14.0 : 20.0;
+    final gap = size.height < 650 ? 20.0 : 26.0;
 
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: horizontal, vertical: 24),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: horizontal, vertical: 24),
+          child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text(
-                    'Ariston',
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF003FB1)),
+                  const Row(
+                    children: [
+                      Icon(Icons.school, color: Color(0xFF003FB1), size: 24),
+                      SizedBox(width: 6),
+                      Text(
+                        'Ariston',
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF003FB1)),
+                      ),
+                    ],
                   ),
-                  SizedBox(height: gap + 8),
+                  const SizedBox(height: 28),
                   Text(
                     'Welcome Back',
-                    style: TextStyle(fontSize: small ? 22 : 26, fontWeight: FontWeight.w800),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: small ? 24 : 28, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 6),
                   const Text(
                     'Log in to continue your academic journey',
-                    style: TextStyle(fontSize: 14, color: Color(0xFF5A6178)),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 13, color: Color(0xFF5A6178)),
                   ),
-                  SizedBox(height: gap + 4),
+                  const SizedBox(height: 24),
                   SizedBox(
-                    width: double.infinity,
-                    height: 52,
-                    child: OutlinedButton.icon(
+                    height: 50,
+                    child: ElevatedButton(
                       onPressed: isGoogleLoading ? null : handleGoogleSignIn,
-                      icon: isGoogleLoading
-                          ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                          : const Icon(Icons.g_mobiledata, size: 30, color: Colors.black),
-                      label: Text(
-                        isGoogleLoading ? 'Signing in...' : 'Sign in with Google',
-                        style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w600),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF003FB1),
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: Color(0xFFE4E7F0)),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                      ),
+                      child: isGoogleLoading
+                          ? const SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                            )
+                          : Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(4),
+                                  decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                                  child: Image.asset('assets/images/google_logo.png', height: 16, width: 16),
+                                ),
+                                const SizedBox(width: 12),
+                                const Text(
+                                  'Sign in with Google',
+                                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                                ),
+                              ],
+                            ),
                     ),
                   ),
-                  SizedBox(height: gap),
+                  const SizedBox(height: 18),
                   const Row(
                     children: [
                       Expanded(child: Divider(color: Color(0xFFE4E7F0))),
@@ -148,46 +177,45 @@ class SignInScreenState extends State<SignInScreen> {
                         padding: EdgeInsets.symmetric(horizontal: 12),
                         child: Text(
                           'OR',
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFFA7ABBD)),
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFFA7ABBD)),
                         ),
                       ),
                       Expanded(child: Divider(color: Color(0xFFE4E7F0))),
                     ],
                   ),
                   SizedBox(height: gap),
-                  const Text('Email', style: TextStyle(fontWeight: FontWeight.w600)),
-                  const SizedBox(height: 8),
                   TextField(
                     controller: emailController,
                     keyboardType: TextInputType.emailAddress,
                     autocorrect: false,
-                    decoration: inputStyle('you@example.com'),
+                    decoration: inputStyle('Email'),
                   ),
-                  SizedBox(height: gap - 4),
-                  const Text('Password', style: TextStyle(fontWeight: FontWeight.w600)),
-                  const SizedBox(height: 8),
+                  SizedBox(height: gap),
                   TextField(
                     controller: passwordController,
                     obscureText: hidePassword,
                     decoration: inputStyle(
-                      'Enter your password',
+                      'Password',
                       suffix: IconButton(
-                        icon: Icon(hidePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                        icon: Icon(
+                          hidePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                          size: 20,
+                          color: const Color(0xFF5A6178),
+                        ),
                         onPressed: () => setState(() => hidePassword = !hidePassword),
                       ),
                     ),
                   ),
-                  SizedBox(height: gap + 4),
+                  SizedBox(height: gap + 8),
                   SizedBox(
-                    width: double.infinity,
-                    height: 52,
+                    height: 50,
                     child: ElevatedButton(
                       onPressed: isLoading ? null : handleSignIn,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF003FB1),
                         foregroundColor: Colors.white,
                         elevation: 0,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
                       child: isLoading
                           ? const SizedBox(
@@ -195,22 +223,22 @@ class SignInScreenState extends State<SignInScreen> {
                               height: 22,
                               child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                             )
-                          : const Text('Sign In', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                          : const Text('Sign In', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                     ),
                   ),
-                  SizedBox(height: gap),
+                  const SizedBox(height: 18),
                   Center(
                     child: Wrap(
                       alignment: WrapAlignment.center,
                       children: [
-                        const Text('New to Ariston? ', style: TextStyle(fontSize: 13, color: Color(0xFF5A6178))),
+                        const Text('New to Ariston? ', style: TextStyle(fontSize: 12, color: Color(0xFF5A6178))),
                         GestureDetector(
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute(builder: (context) => const CreateAccountScreen()),
                           ),
                           child: const Text(
                             'Get Started',
-                            style: TextStyle(fontSize: 13, color: Color(0xFF003FB1), fontWeight: FontWeight.w700),
+                            style: TextStyle(fontSize: 12, color: Color(0xFF003FB1), fontWeight: FontWeight.w700),
                           ),
                         ),
                       ],
