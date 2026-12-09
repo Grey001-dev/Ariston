@@ -35,9 +35,9 @@ class CreateAccountScreenState extends State<CreateAccountScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
   }
 
-  void goHome() {
+  void goHome(String username) {
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (context) => const HomeScreen()),
+      MaterialPageRoute(builder: (context) => HomeScreen(username: username,)),
       (route) => false,
     );
   }
@@ -69,7 +69,7 @@ class CreateAccountScreenState extends State<CreateAccountScreen> {
     setState(() => isLoading = false);
 
     if (result['success'] == true) {
-      goHome();
+      goHome(result['username'] ?? name);
     } else {
       showMessage(result['message'] ?? 'Could not create account');
     }

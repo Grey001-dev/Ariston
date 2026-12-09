@@ -31,9 +31,9 @@ class SignInScreenState extends State<SignInScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
   }
 
-  void goHome() {
+  void goHome(String username) {
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (context) => const HomeScreen()),
+      MaterialPageRoute(builder: (context) => HomeScreen(username: username)),
       (route) => false,
     );
   }
@@ -52,20 +52,23 @@ class SignInScreenState extends State<SignInScreen> {
     setState(() => isLoading = false);
 
     if (result['success'] == true) {
-      goHome();
+      goHome(result['username'] ?? 'Student');
     } else {
       showMessage(result['message'] ?? 'Could not sign in');
     }
   }
 
   Future<void> handleGoogleSignIn() async {
+    debugPrint('1. Google button tapped.');
     setState(() => isGoogleLoading = true);
     final result = await authService.signInWithGoogle();
+    debugPrint('2. Result: $result');
     if (!mounted) return;
     setState(() => isGoogleLoading = false);
 
     if (result['success'] == true) {
-      goHome();
+      debugPrint('3. Going to homepage');
+      goHome(result['username'] ?? 'Student');
     } else {
       showMessage(result['message'] ?? 'Google sign in failed');
     }

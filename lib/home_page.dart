@@ -240,7 +240,7 @@ class HomeScreenState extends State<HomeScreen> {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Daniel sent you a message',
+                          'No Notification yet.',
                           style: TextStyle(fontSize: 14 * scale, color: const Color(0xFF003FB1)),
                         ),
                       ),
