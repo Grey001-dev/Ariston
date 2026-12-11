@@ -21,9 +21,11 @@ class PracticeSetupPageState extends State<PracticeSetupPage> {
     'Biology',
   ];
   final subjects = ['Use of English', 'Mathematics', 'Chemistry', 'Physics'];
+  final questionPresets = [10, 20, 40, 60, 100];
 
   String? selectedSubject;
   bool soloMode = true;
+  bool minutesEdited = false;
   int selectedFormat = 0;
   int minutes = 45;
   int yearFrom = 2015;
@@ -57,9 +59,22 @@ class PracticeSetupPageState extends State<PracticeSetupPage> {
     });
   }
 
+  void setQuestions(int count) {
+    final capped = count.clamp(1, 180);
+    if (questionsController.text != capped.toString()) {
+      questionsController.text = capped.toString();
+      questionsController.selection = TextSelection.collapsed(offset: questionsController.text.length);
+    }
+    setState(() {
+      selectedFormat = 2;
+      if (!minutesEdited) minutes = ((capped * 45 / 60 / 5).ceil() * 5).clamp(5, 180);
+    });
+  }
+
   void changeMinutes(int change) {
     setState(() {
       minutes = (minutes + change).clamp(5, 180);
+      minutesEdited = true;
       selectedFormat = 2;
     });
   }
@@ -216,10 +231,17 @@ class PracticeSetupPageState extends State<PracticeSetupPage> {
           keyboardType: TextInputType.number,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           onTap: () => setState(() => selectedFormat = 2),
-          onChanged: (value) => setState(() {}),
+          onChanged: (value) {
+            final count = int.tryParse(value);
+            if (count == null || count == 0) {
+              setState(() {});
+              return;
+            }
+            setQuestions(count);
+          },
           style: TextStyle(fontSize: 13 * scale),
           decoration: InputDecoration(
-            hintText: 'Enter the number of questions to practice',
+            hintText: 'Enter the number of questions (1-180)',
             hintStyle: TextStyle(fontSize: 12 * scale, color: const Color(0xFF8A90A8)),
             isDense: true,
             contentPadding: EdgeInsets.symmetric(horizontal: 12 * scale, vertical: 14 * scale),
@@ -227,6 +249,32 @@ class PracticeSetupPageState extends State<PracticeSetupPage> {
             enabledBorder: outline(const Color(0xFFC4C8D4)),
             focusedBorder: outline(const Color(0xFF003FB1), width: 1.5),
           ),
+        ),
+        SizedBox(height: 10 * scale),
+        Wrap(
+          spacing: 8 * scale,
+          runSpacing: 8 * scale,
+          children: [
+            for (final count in questionPresets)
+              GestureDetector(
+                onTap: () => setQuestions(count),
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 12 * scale, vertical: 6 * scale),
+                  decoration: BoxDecoration(
+                    color: questionsController.text == '$count' ? const Color(0xFF003FB1) : const Color(0xFFE3E8FF),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    '$count',
+                    style: TextStyle(
+                      fontSize: 12 * scale,
+                      fontWeight: FontWeight.w700,
+                      color: questionsController.text == '$count' ? Colors.white : const Color(0xFF003FB1),
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
         SizedBox(height: 16 * scale),
         Text('Timing', style: TextStyle(fontSize: 16 * scale, fontWeight: FontWeight.w800)),
