@@ -2,6 +2,7 @@ import 'package:ariston/home_page.dart';
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import 'create_account_screen.dart';
+import 'package:ariston/session.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -52,6 +53,7 @@ class SignInScreenState extends State<SignInScreen> {
     setState(() => isLoading = false);
 
     if (result['success'] == true) {
+      Session.token = result['token'];
       goHome(result['username'] ?? 'Student');
     } else {
       showMessage(result['message'] ?? 'Could not sign in');
@@ -68,6 +70,7 @@ class SignInScreenState extends State<SignInScreen> {
 
     if (result['success'] == true) {
       debugPrint('3. Going to homepage');
+      Session.token = result['token'];
       goHome(result['username'] ?? 'Student');
     } else {
       showMessage(result['message'] ?? 'Google sign in failed');

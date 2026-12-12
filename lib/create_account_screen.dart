@@ -2,6 +2,7 @@ import 'package:ariston/home_page.dart';
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import 'sign_in_screen.dart';
+import 'package:ariston/session.dart';
 
 class CreateAccountScreen extends StatefulWidget {
   const CreateAccountScreen({super.key});
@@ -69,6 +70,7 @@ class CreateAccountScreenState extends State<CreateAccountScreen> {
     setState(() => isLoading = false);
 
     if (result['success'] == true) {
+      Session.token = result['token'];
       goHome(result['username'] ?? name);
     } else {
       showMessage(result['message'] ?? 'Could not create account');

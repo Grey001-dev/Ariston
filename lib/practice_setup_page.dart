@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:ariston/exam_page.dart';
 
 class PracticeSetupPage extends StatefulWidget {
   final VoidCallback onBack;
@@ -78,6 +79,49 @@ class PracticeSetupPageState extends State<PracticeSetupPage> {
       selectedFormat = 2;
     });
   }
+
+  String backendName(String subject) {
+  return subject == 'Use of English' ? 'ENGLISH' : subject.toUpperCase();
+}
+
+  void startPractice() {
+  if (subjects.isEmpty) {
+    showMessage('Add at least one subject');
+    return;
+  }
+  final years = {'from': yearFrom, 'to': yearTo};
+
+  if (selectedFormat == 0) {
+    if (subjects.length != 4 || !subjects.contains('Use of English')) {
+      showMessage('Standard CBT needs Use of English plus 3 other subjects');
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => ExamPage(mode: 'cbt', subjects: List<String>.from(subjects), years: years),
+      ),
+    );
+  } else if (selectedFormat == 1) {
+    showMessage('To the Bitter End is coming soon');
+  } else {
+    final count = int.tryParse(questionsController.text) ?? 0;
+    if (count < 1) {
+      showMessage('Enter the number of questions');
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => ExamPage(
+          mode: 'custom',
+          subjects: List<String>.from(subjects),
+          years: years,
+          count: count,
+          timing: minutes,
+        ),
+      ),
+    );
+  }
+}
 
   OutlineInputBorder outline(Color color, {double width = 1}) {
     return OutlineInputBorder(
@@ -534,6 +578,22 @@ class PracticeSetupPageState extends State<PracticeSetupPage> {
                       note: secs > 0 ? '~$secs secs / question' : null,
                       child: customOptions(),
                     ),
+
+                    SizedBox(
+                      height: 50 * scale,
+                      child: ElevatedButton(
+                        onPressed: startPractice,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF003FB1),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                        ),
+                        child: Text('Start Practice', style: TextStyle(fontSize: 16 * scale, fontWeight: FontWeight.w700)),
+                      ),
+                    ),
+                    SizedBox(height: 16 * scale),
+
                     Container(
                       width: double.infinity,
                       padding: EdgeInsets.all(14 * scale),
