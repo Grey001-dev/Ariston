@@ -27,6 +27,7 @@ export const handleRegister=async(req,res)=>{
     const hashedPassword=await bcrypt.hash(password,salt);
     const user=await User.create({name,email,password:hashedPassword});
     const token=jwt.sign({id:user._id},process.env.JWT_SECRET,{expiresIn:"20d"})
+    console.log(user.name,user.email);
     return res.status(200).json({
         token,
         message:"Account successfully created",
@@ -53,6 +54,7 @@ export const handleLogin=async(req,res)=>{
             return res.status(400).json({message:"Wrong password"});
         }
         const token=jwt.sign({id:existingEmail._id},process.env.JWT_SECRET,{expiresIn:"20d"});
+        console.log(existingEmail.name,existingEmail.email);
         return res.status(200).json({
             message:"Login successful",
             token,
